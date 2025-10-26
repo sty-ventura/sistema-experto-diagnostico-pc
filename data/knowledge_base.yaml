@@ -1,0 +1,113 @@
+# Base de conocimientos: clasificación de lo general a lo particular
+# Primer nivel: hardware / software
+
+knowledge_base:
+  metadata:
+    nombre: "KB Diagnóstico PC"
+    version: "0.1"
+    descripcion: "Base de conocimientos estructurada de lo general a lo particular para diagnóstico inicial de PCs"
+
+  categorias:
+    - id: hardware
+      nombre: "Hardware"
+      descripcion: "Componentes físicos y periféricos de la computadora"
+      subcategorias:
+        - id: componentes_internos
+          nombre: "Componentes internos"
+          descripcion: "CPU, GPU, RAM, placa base, fuente, almacenamiento"
+          elementos:
+            - id: cpu
+              nombre: "CPU (Procesador)"
+              descripcion: "Unidad central de procesamiento."
+              sintomas:
+                - pc_no_enciende
+                - hace_pitidos_al_arrancar
+              soluciones:
+                - "Verificar disipador y conexión de alimentación EPS/12V"
+                - "Comprobar códigos de pitido y reiniciar componentes por separado"
+
+            - id: memoria_ram
+              nombre: "Memoria RAM"
+              descripcion: "Módulos de memoria volátil."
+              sintomas:
+                - pc_no_enciende
+                - hace_pitidos_al_arrancar
+                - sistema_operativo_lento
+              soluciones:
+                - "Probar módulos uno a uno en distintos slots"
+                - "Limpiar contactos y reemplazar módulo defectuoso"
+
+            - id: disco_duro
+              nombre: "Disco duro / SSD"
+              descripcion: "Dispositivo de almacenamiento (HDD o SSD)."
+              sintomas:
+                - sistema_operativo_lento
+                - ruidos_extranos_hdd
+              soluciones:
+                - "Realizar copia de seguridad inmediata"
+                - "Ejecutar diagnóstico SMART / reemplazar si falla"
+
+            - id: fuente_poder
+              nombre: "Fuente de poder (PSU)"
+              descripcion: "Suministra energía al sistema."
+              sintomas:
+                - pc_no_enciende
+              soluciones:
+                - "Verificar cable de alimentación y pruebas con otra fuente"
+
+        - id: perifericos
+          nombre: "Periféricos"
+          descripcion: "Monitores, teclados, mouse y otros dispositivos externos"
+          elementos:
+            - id: monitor
+              nombre: "Monitor"
+              descripcion: "Pantalla externa para salida de video."
+              sintomas:
+                - pantalla_sin_video
+              soluciones:
+                - "Comprobar que el monitor esté encendido"
+                - "Probar otro cable o entrada de video"
+
+    - id: software
+      nombre: "Software"
+      descripcion: "Sistema operativo, controladores, aplicaciones y malware"
+      subcategorias:
+        - id: sistema_operativo
+          nombre: "Sistema operativo"
+          descripcion: "Instalación del SO y archivos críticos"
+          elementos:
+            - id: corrupcion_os
+              nombre: "Corrupción del sistema operativo"
+              descripcion: "Archivos del SO dañados o configuraciones corruptas"
+              sintomas:
+                - sistema_operativo_lento
+                - mensajes_de_error_os
+              soluciones:
+                - "Restaurar sistema a punto anterior"
+                - "Reparar instalación del SO o reinstalar"
+
+            - id: drivers
+              nombre: "Drivers / Controladores"
+              descripcion: "Software que controla hardware específico"
+              sintomas:
+                - pantalla_sin_video
+                - mensajes_de_error_os
+              soluciones:
+                - "Actualizar drivers desde la web del fabricante"
+                - "Reinstalar controlador problemático"
+
+        - id: software_malicioso
+          nombre: "Malware / Virus"
+          descripcion: "Programas maliciosos que afectan rendimiento y estabilidad"
+          elementos:
+            - id: malware_general
+              nombre: "Malware"
+              descripcion: "Infecciones que consumen recursos o corrompen archivos"
+              sintomas:
+                - sistema_operativo_lento
+                - mensajes_de_error_os
+              soluciones:
+                - "Ejecutar análisis completo con antivirus actualizado"
+                - "Eliminar amenazas y restaurar archivos si es posible"
+
+# Fin del archivo

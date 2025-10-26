@@ -1,4 +1,5 @@
 from pydantic import BaseModel
+import yaml
 
 class SintomasPC(BaseModel):
     """
@@ -61,3 +62,26 @@ def motor_de_inferencia(sintomas: SintomasPC) -> str:
     # Regla por defecto
     return ("Diagnóstico: No se pudo determinar la falla con los síntomas proporcionados. "
             "Si los problemas persisten, se recomienda una revisión técnica profesional.")
+
+
+def cargar_base_conocimientos(ruta: str) -> dict:
+    """Carga una base de conocimientos en formato YAML desde la ruta indicada.
+
+    Retorna un diccionario con la estructura de la KB. Si ocurre un error de lectura
+    o parseo, lanza la excepción correspondiente para que el llamador la maneje.
+    """
+    with open(ruta, "r", encoding="utf-8") as f:
+        kb = yaml.safe_load(f)
+    return kb
+
+
+def listar_categorias_kb(kb: dict) -> list:
+    """Devuelve una lista de categorías definidas en la KB (ids y nombres).
+    Útil para depuración o para poblar una UI.
+    """
+    categorias = []
+    if not kb:
+        return categorias
+    for c in kb.get("knowledge_base", {}).get("categorias", []):
+        categorias.append({"id": c.get("id"), "nombre": c.get("nombre")})
+    return categorias
